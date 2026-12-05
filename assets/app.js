@@ -69,8 +69,6 @@
   D.events.forEach((e, i) => tryImage(e.img, (src) => { const im = $('#evpic' + i + ' img'); im.src = src; im.dataset.caption = `${e.title} · ${e.time} · ${e.venue}`; },
     () => $('#evpic' + i).classList.add('none')));
 
-  /* RSVP event checkboxes */
-  $('#rsvpEvents').innerHTML = D.events.map((e) => `<label><input type="checkbox" value="${esc(e.title)}" checked> ${esc(e.title)}</label>`).join('');
 
   /* ---------- Tap any photo to view it full-screen ---------- */
   const lb = document.createElement('div');
@@ -136,8 +134,7 @@
   $('#rsvpForm').addEventListener('submit', (ev) => {
     ev.preventDefault();
     const f = ev.target;
-    const chosen = [...f.querySelectorAll('#rsvpEvents input:checked')].map((c) => c.value);
-    const msg = `🙏 RSVP – Saloni & Madhur Wedding (${D.side})\n\nName: ${f.name.value}\nAttending: ${f.attend.value}\nNo. of guests: ${f.guests.value}\nEvents: ${chosen.join(', ') || '-'}\nMessage: ${f.note.value || '-'}`;
+    const msg = `🙏 RSVP – Saloni & Madhur Wedding (${D.side})\n\nName: ${f.name.value}\nAttending: ${f.attend.value}\nNo. of guests: ${f.guests.value}\nMessage: ${f.note.value || '-'}`;
     window.open(`https://wa.me/${D.rsvpPhone}?text=${encodeURIComponent(msg)}`, '_blank');
   });
 })();
