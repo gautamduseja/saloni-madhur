@@ -28,25 +28,67 @@
     const p = new URLSearchParams({ action: 'TEMPLATE', text: `${e.title} – Saloni & Madhur`, dates: `${f(s)}/${f(en)}`, details: e.desc, location: `${e.venue}, ${D.venueAddress}` });
     return 'https://calendar.google.com/calendar/render?' + p.toString();
   };
-  let html = '', lastDay = '';
-  D.events.forEach((e, i) => {
-    const day = fmtDay(e.start);
-    if (day !== lastDay) { html += `<div class="day cinzel reveal">${day}</div>`; lastDay = day; }
-    html += `<article class="ev reveal">
-      <div class="pic" id="evpic${i}"></div>
+  /* Group events into day tabs. An event can set `day: 'YYYY-MM-DD'` to sit under
+     a different tab than its start time (e.g. Pheras after midnight -> 24th). */
+  const dayKey = (e) => e.day || new Date(e.start).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const days = [...new Set(D.events.map(dayKey))];
+  const tabLabel = (k) => new Date(k + 'T12:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  // Default tab: the latest day that has already started (on/before 23rd -> 23rd,
+  // 24th -> 24th, and after the 24th - e.g. during Pheras/Vidaai after midnight - stays on the last day).
+  let active = days.filter((k) => k <= today).pop() || days[0];
+  let html = `<div class="tabs" role="tablist">${days.map((k) =>
+    `<button type="button" role="tab" class="tab cinzel" data-day="${k}">${tabLabel(k)}<small>${new Date(k + 'T12:00:00+05:30').toLocaleDateString('en-IN', { weekday: 'long', timeZone: 'Asia/Kolkata' })}</small></button>`).join('')}</div>`;
+  days.forEach((k) => {
+    html += `<div class="panel" role="tabpanel" data-day="${k}"><div class="day cinzel">${fmtDay(k + 'T12:00:00+05:30')}</div>`;
+    D.events.forEach((e, i) => { if (dayKey(e) === k) html += card(e, i); });
+    html += '</div>';
+  });
+  function card(e, i) {
+    return `<article class="ev">
+      <div class="pic" id="evpic${i}"><img alt="${esc(e.title)}" loading="lazy"><span class="zoom" aria-hidden="true">⤢</span></div>
       <div class="body">
         <h3>${esc(e.title)}</h3>
         <p class="desc">${esc(e.desc)}</p>
         <div class="meta"><span>🕰 ${esc(e.time)}</span><span>📍 ${esc(e.venue)}</span></div>
         <a class="cal" href="${gcal(e)}" target="_blank" rel="noopener">＋ Add to Calendar</a>
       </div></article>`;
-  });
+  }
   $('#eventList').innerHTML = html;
-  D.events.forEach((e, i) => tryImage(e.img, (src) => { $('#evpic' + i).style.backgroundImage = `url("${src}")`; },
+  const showDay = (k) => {
+    active = k;
+    document.querySelectorAll('#eventList .tab').forEach((b) => { const on = b.dataset.day === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    document.querySelectorAll('#eventList .panel').forEach((p) => { p.hidden = p.dataset.day !== k; });
+  };
+  document.querySelectorAll('#eventList .tab').forEach((b) => b.addEventListener('click', () => {
+    showDay(b.dataset.day);
+    const top = $('#eventList').getBoundingClientRect().top + window.scrollY - 10;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+  }));
+  showDay(active);
+  D.events.forEach((e, i) => tryImage(e.img, (src) => { const im = $('#evpic' + i + ' img'); im.src = src; im.dataset.caption = `${e.title} · ${e.time} · ${e.venue}`; },
     () => $('#evpic' + i).classList.add('none')));
 
   /* RSVP event checkboxes */
   $('#rsvpEvents').innerHTML = D.events.map((e) => `<label><input type="checkbox" value="${esc(e.title)}" checked> ${esc(e.title)}</label>`).join('');
+
+  /* ---------- Tap any photo to view it full-screen ---------- */
+  const lb = document.createElement('div');
+  lb.id = 'lightbox'; lb.hidden = true;
+  lb.innerHTML = '<button class="lb-x" aria-label="Close">✕</button><img alt=""><p class="lb-cap"></p>';
+  document.body.appendChild(lb);
+  const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap');
+  const closeLb = () => { lb.hidden = true; document.body.classList.remove('lb-open'); };
+  document.addEventListener('click', (ev) => {
+    const im = ev.target.closest('.ev .pic img, .frame img, #venue img, #gimg img') ||
+               (ev.target.closest('.ev .pic') && ev.target.closest('.ev .pic').querySelector('img'));
+    if (!im || !im.src || ev.target.closest('#lightbox')) return;
+    lbImg.src = im.src; lbImg.alt = im.alt;
+    lbCap.textContent = im.dataset.caption || im.alt || '';
+    lb.hidden = false; document.body.classList.add('lb-open');
+  });
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeLb(); });
 
   /* ---------- Countdown ---------- */
   const target = new Date(D.countdownTo).getTime();
