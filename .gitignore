@@ -1,0 +1,7 @@
+sample/
+Templates/
+Prompt_v*.txt
+*.psd
+Thumbs.db
+desktop.ini
+.DS_Store

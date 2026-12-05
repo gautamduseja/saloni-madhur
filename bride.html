@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saloni weds Madhur</title>
+<meta property="og:title" content="Saloni weds Madhur · 24 January 2027">
+<meta property="og:description" content="You are cordially invited to the wedding celebrations at Hotel Le Amritam, Dehradun.">
+<meta property="og:image" content="assets/img/og-thumb.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" as="image" href="assets/img/opening.webp">
+</head>
+<body class="locked">
+
+<div id="door" role="button" aria-label="Tap to open invitation">
+  <div class="leaf l"></div><div class="leaf r"></div>
+  <div class="tap"><div class="names script">Saloni &amp; Madhur</div><span class="btn cinzel">Tap to Open</span></div>
+</div>
+
+<audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
+<button id="music" aria-label="Toggle music">🔇</button>
+
+<div class="wrap">
+
+<section id="ganesh">
+  <div id="gimg"></div>
+  <p class="cinzel sub">|| Shri Ganeshaya Namah ||</p>
+  <div class="divider"></div>
+  <p class="shlok deva"><span>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।</span><span>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</span></p>
+</section>
+
+<section id="invite" class="reveal">
+  <p class="hosts">Late Smt. Prakashvati &amp; Late Shri Jagdish Lal Duseja</p>
+  <p>Request the honour of your presence at the<br>Wedding Ceremony of their Grand Daughter</p>
+  <div class="big script">Saloni</div>
+  <p class="rel">D/o Smt. Meenu &amp; Late Shri Anil Kumar Duseja</p>
+  <div class="with script">with</div>
+  <div class="big script">Madhur</div>
+  <p class="rel">S/o Smt. Santosh Rani &amp; Late Shri Sudarshan Lal Ishpunyani</p>
+  <div class="divider"></div>
+  <p class="date cinzel">Sunday, 24th January, 2027</p>
+  <p>at Hotel Le Amritam, Saharanpur Road, Dehradun</p>
+</section>
+
+<section id="couple" class="reveal">
+  <div class="frame"><img src="assets/img/couple.webp" alt="Saloni and Madhur" loading="lazy"></div>
+  <h2 class="title script" style="margin-top:22px">Counting the Moments</h2>
+  <div class="count">
+    <div><b id="cd-d">00</b><small>Days</small></div>
+    <div><b id="cd-h">00</b><small>Hours</small></div>
+    <div><b id="cd-m">00</b><small>Mins</small></div>
+    <div><b id="cd-s">00</b><small>Secs</small></div>
+  </div>
+  <p id="cdNote" class="sub cinzel" style="margin-top:12px">until the Baraat arrives</p>
+</section>
+
+<section id="events">
+  <h2 class="title script reveal">Wedding Festivities</h2>
+  <p class="sub cinzel reveal">Join us in every celebration</p>
+  <div id="eventList"></div>
+</section>
+
+<section id="pheras">
+  <h2 class="title script reveal">Saat Phere</h2>
+  <p class="sub cinzel reveal">Seven sacred vows around the holy fire</p>
+  <div class="frame reveal" style="margin-top:18px;border:2px solid var(--gold);border-radius:16px;overflow:hidden"><img src="assets/img/pheras.webp" alt="Pheras" loading="lazy"></div>
+  <div class="vows" id="vows"></div>
+</section>
+
+<section id="venue" class="reveal">
+  <h2 class="title script">The Venue</h2>
+  <div class="divider"></div>
+  <div style="border:2px solid var(--gold);border-radius:200px 200px 16px 16px;overflow:hidden;margin-bottom:16px"><img src="assets/img/venue.webp" alt="Venue" loading="lazy"></div>
+  <p class="cinzel gold" style="font-size:16px">Hotel Le Amritam</p>
+  <p style="font-size:18px">Saharanpur Road, Dehradun,<br>Uttarakhand – 248001</p>
+  <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Hotel%20Le%20Amritam%2C%20Saharanpur%20Road%2C%20Dehradun&output=embed" title="Map"></iframe>
+  <a class="btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel%20Le%20Amritam%20Saharanpur%20Road%20Dehradun%20248001">📍 Get Directions</a>
+</section>
+
+<section id="rsvp" class="reveal">
+  <h2 class="title script">Kindly RSVP</h2>
+  <p class="sub cinzel">Your blessings &amp; presence mean the world</p>
+  <form id="rsvpForm">
+    <div><label>Your Name</label><input name="name" required placeholder="Full name"></div>
+    <div><label>Will you attend?</label>
+      <select name="attend"><option>Joyfully accepts</option><option>Regretfully declines</option></select></div>
+    <div><label>Number of Guests</label><input name="guests" type="number" min="1" max="20" value="2"></div>
+    <div><label>Events Attending</label><div class="checks" id="rsvpEvents"></div></div>
+    <div><label>Message for the couple</label><textarea name="note" rows="3" placeholder="Optional"></textarea></div>
+    <button class="btn-gold" type="submit">Send RSVP on WhatsApp</button>
+  </form>
+</section>
+
+<section id="closing" class="reveal">
+  <div class="frame" style="border:2px solid var(--gold);border-radius:16px;overflow:hidden"><img src="assets/img/closing.webp" alt="" loading="lazy"></div>
+  <div class="compl script">With Best Compliments</div>
+  <p class="cinzel gold" style="font-size:14px">from Dadke &amp; Nanke</p>
+  <ul>
+    <li>Mrs. Khyati &amp; Mr. Gautam Duseja</li>
+    <li>Smt. Shashi &amp; Sh. Ashok Duseja</li>
+    <li>Smt. Anita &amp; Sh. Raj Kumar Duseja</li>
+    <li>Smt. Santosh Duseja</li>
+    <li>Smt. Padma Grover</li>
+    <li>Smt. Manmeet &amp; Sh. Rajeev Grover</li>
+  </ul>
+  <div class="divider"></div>
+  <p style="font-size:18px">Your presence is our greatest gift 🙏</p>
+</section>
+<footer>Saloni ❤ Madhur · 24.01.2027</footer>
+</div>
+
+<script>
+/* ======= EDIT HERE ======= */
+window.INVITE = {
+  side: 'Bride side',
+  rsvpPhone: '91XXXXXXXXXX',            // TODO: bride-side WhatsApp number (country code, no +)
+  countdownTo: '2027-01-24T18:30:00+05:30',
+  venueAddress: 'Hotel Le Amritam, Saharanpur Road, Dehradun, Uttarakhand 248001',
+  events: [
+    { title: 'Mehandi Ceremony', desc: 'Mehandi Ceremony with High Tea', time: '4:00 PM onwards', venue: 'Room 2', start: '2027-01-23T16:00:00+05:30', hours: 3, img: ['assets/img/mehendi.webp'] },
+    { title: 'Sagan & Ring Ceremony', desc: 'Sagan & Ring Ceremony followed by Dinner', time: '7:00 PM onwards', venue: 'Banquet Hall 1', start: '2027-01-23T19:00:00+05:30', hours: 4, img: ['assets/img/ring.webp'] },
+    { title: 'Chooda Ceremony', desc: 'Chooda Ceremony', time: '11:00 AM onwards', venue: 'Banquet Hall 1', start: '2027-01-24T11:00:00+05:30', hours: 1, img: ['assets/img/chooda.webp'] },
+    { title: 'Gadi Gadoli', desc: 'Gadi Gadoli followed by Lunch', time: '12:00 PM onwards', venue: 'Banquet Hall 1', start: '2027-01-24T12:00:00+05:30', hours: 2, img: ['assets/img/ghadoli-bride.webp'] },
+    { title: 'Baraat', desc: 'Baraat followed by Dinner at 8:00 PM', time: 'Starts at 7:30 PM', venue: 'Banquet Hall 2', start: '2027-01-24T19:30:00+05:30', hours: 4, img: ['assets/img/baraat.webp'] },
+    { title: 'Wedding Pheras', desc: 'Wedding Pheras', time: '12:00 AM (Night of 24th)', venue: 'Banquet Hall 2', start: '2027-01-25T00:00:00+05:30', hours: 3, img: ['assets/img/pheras.webp'] },
+    { title: 'Vidaai', desc: 'Vidaai – Taaron ki Chhaon Mein', time: '4:00 AM', venue: 'Banquet Hall 2', start: '2027-01-25T04:00:00+05:30', hours: 1, img: ['assets/img/vidaai.webp'] }
+  ]
+};
+</script>
+<script src="assets/vows.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
