@@ -2,6 +2,8 @@
 (function () {
   const D = window.INVITE;
   const $ = (s) => document.querySelector(s);
+  // Groom page shows "Madhur & Saloni", bride page "Saloni & Madhur"
+  const COUPLE = /groom/i.test(D.side) ? 'Madhur & Saloni' : 'Saloni & Madhur';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ---------- Image fallbacks ---------- */
@@ -25,7 +27,7 @@
   const gcal = (e) => {
     const s = new Date(e.start), en = new Date(s.getTime() + (e.hours || 2) * 3600e3);
     const f = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const p = new URLSearchParams({ action: 'TEMPLATE', text: `${e.title} – Saloni & Madhur`, dates: `${f(s)}/${f(en)}`, details: e.desc, location: `${e.venue}, ${D.venueAddress}` });
+    const p = new URLSearchParams({ action: 'TEMPLATE', text: `${e.title} – ${COUPLE}`, dates: `${f(s)}/${f(en)}`, details: e.desc, location: `${e.venue}, ${D.venueAddress}` });
     return 'https://calendar.google.com/calendar/render?' + p.toString();
   };
   /* Group events into day tabs. An event can set `day: 'YYYY-MM-DD'` to sit under
@@ -134,7 +136,7 @@
   $('#rsvpForm').addEventListener('submit', (ev) => {
     ev.preventDefault();
     const f = ev.target;
-    const msg = `🙏 RSVP – Saloni & Madhur Wedding (${D.side})\n\nName: ${f.name.value}\nAttending: ${f.attend.value}\nNo. of guests: ${f.guests.value}\nMessage: ${f.note.value || '-'}`;
+    const msg = `🙏 RSVP – ${COUPLE} Wedding (${D.side})\n\nName: ${f.name.value}\nAttending: ${f.attend.value}\nNo. of guests: ${f.guests.value}\nMessage: ${f.note.value || '-'}`;
     window.open(`https://wa.me/${D.rsvpPhone}?text=${encodeURIComponent(msg)}`, '_blank');
   });
 })();
